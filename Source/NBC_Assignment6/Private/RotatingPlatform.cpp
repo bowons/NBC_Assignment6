@@ -29,5 +29,17 @@ void ARotatingPlatform::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
+    RotatingPlatform(DeltaTime);
 }
+
+void ARotatingPlatform::RotatingPlatform(float DeltaTime)
+{
+    if (RotationSpeed != 0.f)
+    {
+        float RotationAmount = RotationSpeed * DeltaTime;
+        AddActorLocalRotation(RotationAxis * RotationAmount);
+    }
+}
+
+
 

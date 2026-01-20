@@ -24,6 +24,9 @@ public:
 	virtual void Tick(float DeltaTime) override;
 
 protected:
+    void MovingPlatform(float DeltaTime);
+
+protected:
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Platform|Components")
     USceneComponent* SceneRoot;
 
@@ -31,7 +34,7 @@ protected:
     UStaticMeshComponent* PlatformMesh;
 
 protected:
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Platform|Movement")
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Platform|Movement")
     FVector StartLocation;
 
     // 이동 속도
@@ -48,4 +51,9 @@ protected:
 
     // 현재 이동방향 (1: 정방향, -1: 역방향)
     int32 CurrentDirection = 1;
+
+public:
+    void SetMoveSpeed(float Speed) { MoveSpeed = Speed; }
+    void SetMaxRange(float Range) { MaxRange = Range; }
+    void SetMoveAxis(FVector Axis) { MoveAxis = Axis; }
 };

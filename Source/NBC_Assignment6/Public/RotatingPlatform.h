@@ -24,6 +24,9 @@ public:
 	virtual void Tick(float DeltaTime) override;
 
 protected:
+    void RotatingPlatform(float DeltaTime);
+
+protected:
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Platform|Components")
     USceneComponent* SceneRoot;
 
@@ -35,5 +38,9 @@ protected:
     float RotationSpeed = 90.f;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Platform|Rotation")
-    FVector RotationAxis = FVector(0, 0, 1); // Default - Yaw
+    FRotator RotationAxis = FRotator(0, 1, 0);
+
+public:
+    void SetRotationSpeed(float Speed) { RotationSpeed = Speed; }
+    void SetRotationAxis(FRotator Axis) { RotationAxis = Axis; }
 };
